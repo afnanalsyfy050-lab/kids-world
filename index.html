@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff1d6">
+<link rel="manifest" href="manifest.webmanifest">
+<title>عالم الأطفال</title>
+<style>
+:root{--pink:#ffe0eb;--yellow:#fff0b8;--blue:#dff3ff;--green:#e2f6df;--ink:#384052}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(140deg,#fff8e8,#fceafa 55%,#e8f7ff);color:var(--ink)}
+header{padding:22px 18px 12px;text-align:center}h1{font-size:30px;margin:5px}header p{margin:6px}
+main{max-width:850px;margin:auto;padding:12px 16px 40px}.hero{background:#fff;border-radius:26px;padding:18px;text-align:center;box-shadow:0 8px 25px #6d55751a}
+.mascot{font-size:58px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.tile{border:0;border-radius:22px;padding:18px 10px;min-height:110px;font-size:18px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 5px 14px #6d55751a}
+.tile span{display:block;font-size:32px;margin-bottom:6px}.pink{background:var(--pink)}.yellow{background:var(--yellow)}.blue{background:var(--blue)}.green{background:var(--green)}
+.panel{background:#fff;border-radius:24px;padding:18px;margin-top:14px;box-shadow:0 5px 18px #6d557511}.hidden{display:none}
+button{font:inherit}.action{border:0;background:#7d69c9;color:white;padding:11px 16px;border-radius:14px;margin:5px;cursor:pointer}
+.secondary{background:#edf0ff;color:#45405e}.word{font-size:30px;font-weight:800;text-align:center}.big{font-size:22px;line-height:1.8}
+.task{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #eee}.task input{width:22px;height:22px}
+.progress{height:12px;background:#eee;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:#72c78b}
+footer{text-align:center;font-size:12px;color:#707789;margin:20px}
+</style>
+</head>
+<body>
+<header><div class="mascot">🐰🌈</div><h1>عالم الأطفال</h1><p>نتعلّم ونلعب ونكتشف كل يوم!</p></header>
+<main>
+<section class="hero"><h2>أهلًا يا بطل! ⭐</h2><p>اختر عالمك وابدأ المغامرة</p><button class="action" onclick="speak('أهلًا يا بطل! اختر عالمك وابدأ المغامرة')">🔊 اسمعني</button></section>
+<nav class="grid">
+<button class="tile pink" onclick="show('letters')"><span>🔤</span>الحروف والكلمات</button>
+<button class="tile yellow" onclick="show('numbers')"><span>🔢</span>الأرقام</button>
+<button class="tile blue" onclick="show('stories')"><span>📚</span>القصص</button>
+<button class="tile green" onclick="show('games')"><span>🧩</span>الألعاب</button>
+<button class="tile pink" onclick="show('tasks')"><span>⭐</span>مهامي اليومية</button>
+<button class="tile yellow" onclick="show('islam')"><span>🌙</span>الإسلاميات</button>
+</nav>
+<section id="home" class="panel"><h2>ماذا سنتعلم اليوم؟</h2><p>اضغط على أي قسم، ويمكنك استخدام زر «اسمعني» لسماع النصوص.</p></section>
+<section id="letters" class="panel hidden"><h2>حرف وكلمة</h2><div class="word">أ — أَرْنَب 🐰</div><p class="big">الأرنب حيوان صغير لطيف، له أذنان طويلتان ويقفز. يأكل النباتات والخضروات.</p><button class="action" onclick="speak('ألف، أرنب. الأرنب حيوان صغير لطيف، له أذنان طويلتان ويقفز. يأكل النباتات والخضروات.')">🔊 اسمع الكلمة والشرح</button><p>English: A — Apple 🍎</p><button class="action secondary" onclick="speak('A, Apple')">🔊 Listen</button></section>
+<section id="numbers" class="panel hidden"><h2>الأرقام</h2><div class="word">١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ١٠</div><button class="action" onclick="speak('واحد، اثنان، ثلاثة، أربعة، خمسة، ستة، سبعة، ثمانية، تسعة، عشرة')">🔊 اسمع الأرقام</button></section>
+<section id="stories" class="panel hidden"><h2>قصة الأرنب والجزر 🥕</h2><p class="big">خرج أرنب صغير إلى الحديقة، فوجد جزرة. شكر الله على النعمة، ثم شارك صديقه طعامه. تعلّم أن المشاركة خلق جميل.</p><button class="action" onclick="speak('خرج أرنب صغير إلى الحديقة، فوجد جزرة. شكر الله على النعمة، ثم شارك صديقه طعامه. تعلّم أن المشاركة خلق جميل.')">🔊 اقرأ القصة</button></section>
+<section id="games" class="panel hidden"><h2>تحدّي سريع 🎯</h2><p id="question" class="big">أي حيوان له أذنان طويلتان؟</p><button class="action secondary" onclick="answer(false)">🐱 قطة</button><button class="action secondary" onclick="answer(true)">🐰 أرنب</button><p id="feedback" aria-live="polite"></p><button class="action" onclick="speak(document.getElementById('question').innerText)">🔊 اسمع السؤال</button></section>
+<section id="tasks" class="panel hidden"><h2>مهامي اليومية ⭐</h2><div id="tasklist"></div><p id="count">أنجزت ٠ من ٥</p><div class="progress"><div class="bar" id="bar"></div></div><button class="action secondary" onclick="speak('هذه مهامك اليومية. اختر ما أنجزته اليوم.')">🔊 اقرأ المهام</button></section>
+<section id="islam" class="panel hidden"><h2>قيم جميلة 🌙</h2><p class="big">نقول بسم الله قبل الطعام، ونحمد الله بعده، ونحافظ على النظافة، ونحسن إلى أهلنا.</p><button class="action" onclick="speak('نقول بسم الله قبل الطعام، ونحمد الله بعده، ونحافظ على النظافة، ونحسن إلى أهلنا.')">🔊 اسمعني</button><p>هذا قسم تمهيدي، وليس مصحفًا أو مصدرًا للتلاوة والتفسير.</p></section>
+<footer>نسخة تجريبية أولية من عالم الأطفال — تحتاج مراجعة واختبارًا قبل الاستخدام العام.</footer>
+</main>
+<script>
+function show(id){document.querySelectorAll('main .panel').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:document.getElementById(id).offsetTop-10,behavior:'smooth'});}
+function speak(t){if(!('speechSynthesis'in window)){alert('ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.88;speechSynthesis.speak(u);}
+function answer(ok){document.getElementById('feedback').textContent=ok?'أحسنت! إجابة صحيحة 🌟':'حاول مرة أخرى، أنت تستطيع!';}
+const tasks=['قرأت قصة قصيرة','تعلمت كلمة جديدة','رتبت ألعابي','ساعدت في المنزل','ذكرت الله'];let done=JSON.parse(localStorage.getItem('kidsTasks')||'[]');
+function renderTasks(){let el=document.getElementById('tasklist');el.innerHTML='';tasks.forEach((t,i)=>{let l=document.createElement('label');l.className='task';let c=document.createElement('input');c.type='checkbox';c.checked=done.includes(i);c.onchange=()=>{done=c.checked?[...done,i]:done.filter(x=>x!==i);localStorage.setItem('kidsTasks',JSON.stringify(done));renderTasks()};l.append(c,document.createTextNode(t));el.append(l)});document.getElementById('count').textContent=`أنجزت ${done.length} من ${tasks.length}`;document.getElementById('bar').style.width=(done.length/tasks.length*100)+'%'}
+renderTasks();if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>

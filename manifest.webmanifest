@@ -1,0 +1,10 @@
+{
+  "name": "عالم الأطفال",
+  "short_name": "عالم الأطفال",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8e8",
+  "theme_color": "#fff1d6",
+  "lang": "ar",
+  "icons": []
+}
