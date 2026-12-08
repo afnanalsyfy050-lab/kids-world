@@ -24,14 +24,47 @@ h2{font-size:22px;margin:25px 4px 12px}.grid{display:grid;grid-template-columns:
 footer{text-align:center;color:#8b82a7;padding:22px;font-size:13px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#44366f;color:white;padding:12px 18px;border-radius:18px;display:none;z-index:9;box-shadow:0 5px 20px #0002}
 input{font:inherit;border:2px solid #e9e1fa;border-radius:12px;padding:10px;max-width:100%}
+
+.scene3d{position:relative;min-height:270px;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#bdefff,#f4e5ff 58%,#ffe4c4);perspective:850px;padding:20px;margin:12px 0}
+.room3d{height:245px;position:relative;transform-style:preserve-3d;transform:rotateX(2deg)}
+.roomwall{position:absolute;inset:0 8% 28% 8%;background:linear-gradient(135deg,#ffe4ef,#e5dcff);border:5px solid #fff;border-radius:12px;box-shadow:inset 0 0 25px #9c75c633}
+.roomfloor{position:absolute;left:3%;right:3%;bottom:0;height:35%;background:linear-gradient(135deg,#d9b5ff,#b98de5);transform:rotateX(48deg);transform-origin:top;border-radius:12px}
+.roomwindow{position:absolute;right:18%;top:15%;width:66px;height:70px;background:linear-gradient(135deg,#a9eaff,#fff);border:7px solid #fff;border-radius:10px}
+.roombed{position:absolute;left:18%;bottom:30%;width:125px;height:60px;background:#ff9fc8;border:5px solid #fff;border-radius:18px 18px 8px 8px;transform:skewY(-5deg);box-shadow:0 12px 0 #c96b9e}
+.roomrug{position:absolute;left:32%;bottom:6%;width:170px;height:55px;border-radius:50%;background:#ffe58e;transform:rotateX(58deg)}
+.roomdecor{position:absolute;right:20%;bottom:34%;font-size:32px;filter:drop-shadow(0 4px 3px #6a4b7844)}
+.garden3d{height:255px;position:relative;border-radius:18px;background:linear-gradient(#9be2ff 0 48%,#8edc9e 48% 100%);overflow:hidden;perspective:700px}
+.ground3d{position:absolute;bottom:-25%;left:-10%;width:120%;height:75%;background:linear-gradient(140deg,#72c97e,#3f9d68);border-radius:50%;transform:rotateX(48deg)}
+.tree3d{position:absolute;bottom:24%;left:45%;font-size:76px;filter:drop-shadow(8px 8px 4px #245d3a55);transform:rotateY(-12deg)}
+.flower3d{position:absolute;bottom:14%;font-size:35px;filter:drop-shadow(3px 4px 2px #28603b55)}
+.scene-label{position:absolute;top:12px;right:14px;background:#ffffffd9;padding:7px 12px;border-radius:14px;font-weight:800}
+.wudu-video{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#eee}
 @media(max-width:520px){.hero .emoji{font-size:55px}.brand{font-size:22px}}
+
+/* V7 learning adventures, tracing and fair rewards */
+.adventure-world{background:linear-gradient(145deg,#8fe1ff,#b5f1d2 55%,#ffe6a6);border-radius:24px;padding:16px;position:relative;overflow:hidden;perspective:900px}
+.adventure-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;transform:rotateX(3deg)}
+.quest{border:3px solid #fff;border-radius:20px;padding:13px 8px;text-align:center;background:linear-gradient(145deg,#fff,#e9e1ff);box-shadow:0 8px 0 #8d77bd55;min-height:120px}
+.quest .qicon{font-size:42px;display:block;filter:drop-shadow(4px 5px 2px #6c629955)}
+.quest.locked{filter:grayscale(.8);opacity:.65;background:#e5e5e5}
+.quest.done{background:linear-gradient(145deg,#fff5b8,#baf2d7);border-color:#ffe27a}
+.quest button{margin-top:8px}
+.trace-card{background:linear-gradient(140deg,#fff,#f1eaff);border:2px solid #fff;border-radius:22px;padding:14px;box-shadow:0 8px 22px #7252a522}
+.trace-stage{background:#fff;border:2px dashed #b9a3e8;border-radius:18px;overflow:hidden;touch-action:none}
+#traceCanvas{display:block;width:100%;height:250px;touch-action:none}
+.trace-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.word-card{background:linear-gradient(140deg,#fff,#fff0f7);border-radius:18px;padding:14px;text-align:center;min-width:130px;box-shadow:0 5px 14px #6e579322}
+.word-picture{font-size:48px}
+.reward-note{background:#fff6cf;border-radius:14px;padding:10px}
+@media(min-width:650px){.adventure-map{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style></head>
 <body>
 <header><div class="top"><div><div class="brand">🌈 عالم الأطفال</div><div class="sub">نتعلّم ونلعب ونكبر بالمعرفة</div></div><div class="stars">⭐ <span id="starCount">0</span></div></div>
 <div class="hero"><div class="emoji" id="heroAvatar">🧒🏻</div><div><h1>أهلاً بك في عالمك الجميل!</h1><p>هنا كل يوم مغامرة جديدة، وكل إنجاز يستحق نجمة ✨</p></div></div></header>
 <main>
 <div id="home">
-<div class="welcome"><div><b>مستعد لمغامرة اليوم؟ 🚀</b><div style="color:#82799c;margin-top:5px">اختر ركنك المفضل وابدأ الاستكشاف</div></div><button class="primary" onclick="daily()">🎯 مهمة اليوم</button></div>
+<div class="welcome"><div><b>مستعد لمغامرة اليوم؟ 🚀</b><div style="color:#82799c;margin-top:5px">اختر ركنك المفضل وابدأ الاستكشاف</div></div><div class="row"><button class="primary" onclick="daily()">🎯 مهمة اليوم</button><button class="soft" onclick="speak('مرحباً بك في عالم الأطفال! هيا نتعلم ونلعب')">🔊 تجربة الصوت</button></div></div>
 <h2>🌟 اكتشف عالمك</h2><div class="grid">
 <button class="tile" onclick="openPage('academy')"><span class="ico">🔤</span><b>أكاديمية الحروف</b><small>عربي وإنجليزي وأرقام</small></button>
 <button class="tile" onclick="openPage('games')"><span class="ico">🧩</span><b>مدينة الألعاب</b><small>ذاكرة وأسئلة وألغاز</small></button>
@@ -46,9 +79,14 @@ input{font:inherit;border:2px solid #e9e1fa;border-radius:12px;padding:10px;max-
 </div>
 <div class="panel"><b>🏆 تقدّمك الجميل</b><p>نجومك تساعد حديقتك على النمو!</p><div class="progress"><span id="progressBar"></span></div><small id="progressText">ابدأ بجمع النجوم</small></div>
 </div>
-<section id="academy" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🔤 أكاديمية الحروف</h2><p>اضغط على الحرف أو الرقم لتسمع اسمه.</p><div class="row" id="letters"></div><h3>English letters</h3><div class="row" id="english"></div><h3>الأرقام</h3><div class="row" id="numbers"></div></section>
+<section id="academy" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🔤 أكاديمية الحروف والأرقام</h2>
+<p>تعلّم، استمع، ثم جرّب كتابة ما تعلمته بيدك.</p>
+<div class="info"><h3>الأرقام بالعربية والإنجليزية من 1 إلى 100</h3><p>اختر الرقم لسماع اسمه، ثم انتقل إلى مرسم الأرقام للتدرب.</p><div class="row" id="numbers"></div><div class="row"><button class="choice" onclick="setNumberLang('ar')">الأرقام العربية</button><button class="choice" onclick="setNumberLang('en')">English numbers</button></div></div>
+<div class="info"><h3>الحروف العربية</h3><div class="row" id="letters"></div><h3>English letters</h3><div class="row" id="english"></div></div>
+<div class="info"><h3>✍️ مرسم الحروف والأرقام</h3><p>اتبع شكل الحرف أو الرقم بخط إصبعك. حاول أن تغطي المسار المنقط.</p><div class="row"><button class="choice" onclick="setTraceType('ar')">حروف عربية</button><button class="choice" onclick="setTraceType('en')">English letters</button><button class="choice" onclick="setTraceType('num')">أرقام</button></div><div class="trace-card"><div class="row" style="justify-content:space-between"><b id="traceTitle">ارسم الحرف أ</b><span id="traceCount">المحاولة 1</span></div><div class="trace-stage"><canvas id="traceCanvas" width="600" height="320"></canvas></div><div class="trace-controls"><button class="choice" onclick="nextTrace()">التالي</button><button class="choice" onclick="clearTrace()">إعادة الرسم</button><button class="primary" onclick="checkTrace()">تحقق من الرسم ✨</button></div><p id="traceFeedback">ارسم فوق المسار الفاتح.</p></div></div>
+<div class="info"><h3>📚 كلمات جديدة</h3><p>تعرف على كلمات جديدة مع الصور والنطق والمعنى.</p><div class="row" id="newWords"></div><button class="soft" onclick="nextWord()">كلمة أخرى ➜</button></div></section>
 <section id="games" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🧩 مدينة الألعاب</h2><div class="cardlist"><div class="info"><b>اختبار سريع</b><p id="quizQ">كم عدد أيام الأسبوع؟</p><div id="quizOpts"></div></div><div class="info"><b>لعبة الذاكرة</b><p>اضغط بطاقتين وحاول إيجاد المتشابه.</p><div id="memory" class="row"></div></div><div class="info"><b>لغز اليوم</b><p>شيء نراه في السماء ليلاً ويضيء، ما هو؟</p><button class="soft" onclick="toast('الإجابة: القمر 🌙')">اكشف الإجابة</button></div></div></section>
-<section id="faith" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🕌 ركن الإيمان</h2><div class="cardlist">
+<section id="faith" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🕌 ركن الإيمان</h2><div class="info"><b>🎬 شاهد وتعلّم الوضوء</b><p>مقطع تعليمي للأطفال يشرح الوضوء خطوة بخطوة. يحتاج اتصالاً بالإنترنت.</p><iframe class="wudu-video" src="https://www.youtube-nocookie.com/embed/QxXV0dboNx0" title="تعليم الوضوء للأطفال خطوة بخطوة" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p><small>المقطع من قناة baby cartoon على YouTube. يُفضّل أن يراجع ولي الأمر أو المعلم الخطوات مع الطفل.</small></p></div><div class="cardlist">
 <div class="info"><b>💧 خطوات الوضوء</b><ol><li>النية والتسمية.</li><li>غسل الكفين ثلاثاً.</li><li>المضمضة والاستنشاق.</li><li>غسل الوجه ثلاثاً.</li><li>غسل اليدين إلى المرفقين.</li><li>مسح الرأس والأذنين.</li><li>غسل القدمين إلى الكعبين.</li></ol><small>تعلمها مع ولي أمرك أو معلمك، فالتفاصيل قد تختلف في بعض المسائل.</small></div>
 <div class="info"><b>🕋 الصلوات المفروضة</b><p>الفجر: ركعتان<br>الظهر: أربع ركعات<br>العصر: أربع ركعات<br>المغرب: ثلاث ركعات<br>العشاء: أربع ركعات</p><p>الصلاة عبادة نتعلمها بهدوء ونحافظ عليها.</p></div>
 <div class="info"><b>🌙 أذكار النوم</b><p>باسمك اللهم أموت وأحيا.</p><button class="soft" onclick="speak('باسمك اللهم أموت وأحيا')">🔊 استمع</button></div>
@@ -56,33 +94,113 @@ input{font:inherit;border:2px solid #e9e1fa;border-radius:12px;padding:10px;max-
 <div class="info"><b>🍎 آداب الطعام والشراب</b><p>أقول بسم الله، آكل بيدي اليمنى، وآكل مما يليني، ولا أسرف.</p><button class="soft" onclick="speak('أقول بسم الله، آكل بيدي اليمنى، وآكل مما يليني، ولا أسرف')">🔊 استمع</button></div>
 <div class="info"><b>☀️ ذكر الاستيقاظ</b><p>الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.</p><button class="soft" onclick="speak('الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور')">🔊 استمع</button></div></div></section>
 <section id="stories" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>📚 حكايات مسموعة</h2><div class="info"><b>الأرنب والسلحفاة 🐰🐢</b><p id="story">كان أرنب سريع يحب التفاخر، وتحدّى سلحفاة هادئة في سباق. واصلت السلحفاة طريقها دون توقف حتى وصلت إلى النهاية. تعلمنا القصة أن المثابرة أهم من التفاخر.</p><button class="primary" onclick="speak(document.getElementById('story').innerText)">🔊 اقرأ القصة</button><button class="soft" onclick="speechSynthesis.cancel()">إيقاف الصوت</button></div><p><small>الصوت يعتمد على إمكانيات اللغة الموجودة في جهازك.</small></p></section>
-<section id="garden" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🌱 حديقتي السعيدة</h2><p>كلما جمعت نجومًا أكثر، كبرت حديقتك!</p><div class="big" id="gardenView">🪴</div><p id="gardenText">ابدأ بجمع النجوم لتنمو حديقتك.</p><button class="primary" onclick="earn(1);toast('سقيت نبتتك! 🌱')">💧 اسقِ النبتة (نجمة)</button></section>
-<section id="room" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🏡 غرفتي وشخصيتي</h2><p>اختر الشخصية التي تمثلك:</p><div class="row"><button class="choice" onclick="avatar('🧒🏻')">🧒🏻</button><button class="choice" onclick="avatar('👧🏻')">👧🏻</button><button class="choice" onclick="avatar('🐱')">🐱</button><button class="choice" onclick="avatar('🐼')">🐼</button><button class="choice" onclick="avatar('🦊')">🦊</button></div><h3>زينة الغرفة</h3><div class="row"><button class="choice" onclick="decorate('🛏️')">🛏️ سرير</button><button class="choice" onclick="decorate('🪟')">🪟 نافذة</button><button class="choice" onclick="decorate('🪴')">🪴 نبتة</button><button class="choice" onclick="decorate('⭐')">⭐ نجمة</button></div><div class="info"><div class="big" id="roomView">🛏️ 🪟 🪴 ⭐</div><small>اختياراتك تُحفظ على هذا الجهاز.</small></div></section>
-<section id="island" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🏝️ جزيرة المغامرات</h2><p>أكمل التحدي لتحصل على نجمة.</p><div class="info"><div class="big">🗺️ 🏝️ 🏴‍☠️</div><b>مهمة الكنز</b><p>ما الكوكب الذي نعيش عليه؟</p><button class="choice" onclick="answer(this,true)">الأرض 🌍</button><button class="choice" onclick="answer(this,false)">المريخ 🔴</button><button class="choice" onclick="answer(this,false)">زحل 🪐</button></div></section>
+<section id="garden" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🌱 حديقتي ثلاثية الأبعاد</h2><p>اسقِ نبتتك واجمع النجوم لتكبر حديقتك وتزهر!</p><div class="garden3d"><div class="scene-label">حديقتي السعيدة ✨</div><div class="ground3d"></div><div class="tree3d" id="gardenView">🪴</div><div class="flower3d" style="left:18%">🌼</div><div class="flower3d" style="right:17%">🌷</div><div class="flower3d" style="left:70%;bottom:30%">🦋</div></div><p id="gardenText">ابدأ بجمع النجوم لتنمو حديقتك.</p><button class="primary" onclick="waterGarden()">💧 اسقِ النبتة (نجمة)</button></section>
+<section id="room" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🏡 غرفتي ثلاثية الأبعاد</h2><p>اختَر شخصيتك ثم أضف لمساتك لغرفتك.</p><div class="scene3d"><div class="room3d"><div class="roomwall"></div><div class="roomwindow"></div><div class="roomrug"></div><div class="roomfloor"></div><div class="roombed"></div><div class="roomdecor" id="roomView">🛏️ 🪟 🪴 ⭐</div></div><div class="scene-label">غرفتي الجميلة</div></div><p>اختر الشخصية:</p><div class="row"><button class="choice" onclick="avatar('🧒🏻')">🧒🏻</button><button class="choice" onclick="avatar('👧🏻')">👧🏻</button><button class="choice" onclick="avatar('🐱')">🐱</button><button class="choice" onclick="avatar('🐼')">🐼</button><button class="choice" onclick="avatar('🦊')">🦊</button></div><h3>زينة الغرفة</h3><div class="row"><button class="choice" onclick="decorate('🛏️')">🛏️ سرير</button><button class="choice" onclick="decorate('🪟')">🪟 نافذة</button><button class="choice" onclick="decorate('🪴')">🪴 نبتة</button><button class="choice" onclick="decorate('⭐')">⭐ نجمة</button><button class="choice" onclick="decorate('🧸')">🧸 دمية</button></div><small>الغرفة بتصميم ثلاثي الأبعاد تفاعلي، وتُحفظ اختياراتك على هذا الجهاز.</small></section>
+<section id="island" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🏝️ عالم المغامرات الثلاثي الأبعاد</h2><p>كل جزيرة مغامرة جديدة! افتح المراحل بالنجاح في التحديات.</p><div class="adventure-world"><div class="adventure-map" id="adventureMap"></div></div><div class="info" id="adventurePlay"><b>اختر مغامرتك من الخريطة!</b><p>اجمع المعرفة وافتح عوالم جديدة.</p></div></section>
 <section id="world" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🌍 حول العالم</h2><div class="cardlist"><div class="info"><div class="big">🦁</div><b>الحيوانات</b><p>الأسد حيوان قوي يعيش في مجموعات تسمى الزمرة.</p><button class="soft" onclick="speak('الأسد حيوان قوي يعيش في مجموعات تسمى الزمرة')">🔊 استمع</button></div><div class="info"><div class="big">🪐</div><b>الفضاء</b><p>الشمس نجم يمد الأرض بالضوء والحرارة.</p><button class="soft" onclick="speak('الشمس نجم يمد الأرض بالضوء والحرارة')">🔊 استمع</button></div><div class="info"><div class="big">🌳</div><b>النباتات</b><p>تحتاج النباتات إلى الماء والضوء والهواء لتنمو.</p><button class="soft" onclick="speak('تحتاج النباتات إلى الماء والضوء والهواء لتنمو')">🔊 استمع</button></div></div></section>
 <section id="safety" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🛡️ أنا بأمان</h2><div class="cardlist"><div class="info">👨‍👩‍👧 إذا شعرت بالخوف أو الحيرة، أخبر شخصاً بالغاً تثق به.</div><div class="info">🚦 أعبر الطريق مع شخص بالغ ومن ممر المشاة.</div><div class="info">🔐 لا تشارك اسمك الكامل أو عنوانك أو كلمة مرورك مع الغرباء على الإنترنت.</div><div class="info">🧸 من حقك أن تقول «لا» وأن تطلب المساعدة إذا أزعجك شيء.</div></div></section>
 <section id="feelings" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>💗 كيف أشعر اليوم؟</h2><p>كل المشاعر مهمة، ويمكننا التحدث عنها.</p><div class="row"><button class="choice" onclick="feeling('سعيد 😊')">سعيد 😊</button><button class="choice" onclick="feeling('حزين 😢')">حزين 😢</button><button class="choice" onclick="feeling('قلق 😟')">قلق 😟</button><button class="choice" onclick="feeling('متحمس 🤩')">متحمس 🤩</button></div><div class="info" id="feelingMsg">اختر الشعور الذي يشبه يومك.</div></section>
 <footer>صُنع بحب للتعلّم والمرح 💜 · عالم الأطفال</footer></main><div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
-let data=JSON.parse(localStorage.getItem('kwdata')||'{"stars":0,"avatar":"🧒🏻","decor":["🛏️","🪟","🪴","⭐"]}');
+let data=JSON.parse(localStorage.getItem('kwdata')||'{"stars":0,"avatar":"🧒🏻","decor":["🛏️","🪟","🪴","⭐"],"awards":[],"questDone":[]}');
 function save(){localStorage.setItem('kwdata',JSON.stringify(data));render()}
 function render(){$('starCount').textContent=data.stars;$('heroAvatar').textContent=data.avatar;$('roomView').textContent=data.decor.join(' ');let level=Math.min(100,data.stars*10);$('progressBar').style.width=level+'%';$('progressText').textContent=data.stars+' نجمة · '+(data.stars>=10?'أنت بطل رائع!':'واصل التقدم!');let n=Math.min(5,Math.floor(data.stars/2));$('gardenView').textContent=['🪴','🌱','🌿','🌷','🌻','🌳'][n];$('gardenText').textContent=['نبتتك تنتظر أول نجمة!','بدأت تنمو!','أصبحت خضراء!','ظهرت زهرة جميلة!','حديقتك مليئة بالأزهار!','يا لها من شجرة رائعة!'][n]}
 function openPage(id){$('home').classList.add('hidden');document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo(0,0)}
 function home(){$('home').classList.remove('hidden');document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));window.scrollTo(0,0)}
 function toast(t){let e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2100)}
-function earn(n){data.stars+=n;save()}
-function speak(t){if(!('speechSynthesis'in window)){toast('الصوت غير مدعوم في هذا المتصفح');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.85;speechSynthesis.speak(u)}
+function awardOnce(key,n,msg){
+ data.awards=data.awards||[];
+ if(data.awards.includes(key)){toast('أنجزت هذا التحدي من قبل! ⭐');return false}
+ data.awards.push(key);data.stars+=n;save();if(msg)toast(msg);return true;
+}
+function earn(n){/* لا تُمنح النقاط للأزرار العامة؛ المكافآت مرتبطة بإنجاز موثّق */toast('أكمل تحدياً أو أجب إجابة صحيحة لتجمع النجوم ⭐')}
+function speak(t){
+ if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+   toast('المتصفح لا يدعم القراءة الصوتية. افتحي التطبيق في Safari.'); return;
+ }
+ const synth=window.speechSynthesis;
+ synth.cancel();
+ const u=new SpeechSynthesisUtterance(String(t));
+ u.lang='ar-SA'; u.rate=0.82; u.pitch=1.05; u.volume=1;
+ const voices=synth.getVoices();
+ const arabicVoice=voices.find(v=>/^ar([-_]|$)/i.test(v.lang)) || voices.find(v=>/arabic|العربية/i.test(v.name));
+ if(arabicVoice) u.voice=arabicVoice;
+ u.onerror=()=>toast('تعذر تشغيل الصوت. جرّبي رفع صوت الجهاز وفتح الصفحة في Safari.');
+ synth.speak(u);
+}
 function avatar(a){data.avatar=a;save();toast('هذه شخصيتك الجديدة!')}
 function decorate(a){data.decor.push(a);save();toast('أضفت زينة لغرفتك!')}
-function answer(btn,ok){if(ok){earn(1);toast('إجابة صحيحة! نجمة لك ⭐')}else toast('حاول مرة أخرى، أنت تستطيع!')}
+function answer(btn,ok){if(ok){awardOnce('legacy-island-planet',2,'إجابة صحيحة! نجمتان بعد إتقان التحدي ⭐⭐')}else toast('حاول مرة أخرى، أنت تستطيع!')}
 function feeling(t){$('feelingMsg').textContent='أشعر أنك '+t+'. تحدث مع شخص تثق به إذا أردت مشاركة ما بداخلك.'}
 function daily(){toast('مهمتك: تعلّم شيئاً جديداً وساعد في عمل لطيف اليوم! 💛')}
 const ar='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split(''),en='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),nums='٠١٢٣٤٥٦٧٨٩'.split('');
 function build(arr,id){$(id).innerHTML=arr.map(x=>`<button class="choice" onclick="speak('${x}')">${x}</button>`).join('')}
-build(ar,'letters');build(en,'english');build(nums,'numbers');
+build(ar,'letters');build(en,'english');
+
+/* Learning library */
+const arNums=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'],enNums=['0','1','2','3','4','5','6','7','8','9'];
+const arNames=['صفر','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
+const enNames=['zero','one','two','three','four','five','six','seven','eight','nine'];
+let numberLang='ar';
+function numberLabel(n){return numberLang==='ar'?n.toLocaleString('ar-EG'):String(n)}
+function buildNumbers(){ $('numbers').innerHTML=Array.from({length:100},(_,i)=>{let n=i+1;return `<button class="choice" onclick="speakNumber(${n})">${numberLabel(n)}</button>`}).join('')}
+function setNumberLang(l){numberLang=l;buildNumbers()}
+function speakNumber(n){let words=numberLang==='ar'?new Intl.NumberFormat('ar',{style:'decimal',useGrouping:false}).format(n):new Intl.NumberFormat('en',{style:'decimal',useGrouping:false}).format(n);speak(words)}
+buildNumbers();
+const wordBank=[['أرنب','🐰','حيوان صغير له أذنان طويلتان'],['تفاحة','🍎','فاكهة لذيذة'],['مظلة','☂️','تحمينا من المطر'],['فراشة','🦋','حشرة جميلة تطير'],['قمر','🌙','نراه في السماء ليلاً'],['مدرسة','🏫','مكان نتعلم فيه'],['كتاب','📘','نقرأ منه القصص والمعلومات'],['سلحفاة','🐢','حيوان له درع يحميه'],['نجمة','⭐','تلمع في السماء'],['مفتاح','🔑','نستخدمه لفتح القفل'],['شجرة','🌳','نبات كبير له جذع وأغصان'],['طائرة','✈️','وسيلة نقل تطير']];
+let wordIndex=0;
+function showWord(){let w=wordBank[wordIndex%wordBank.length];$('newWords').innerHTML=`<div class="word-card"><div class="word-picture">${w[1]}</div><h3>${w[0]}</h3><p>${w[2]}</p><button class="soft" onclick="speak('${w[0]}')">🔊 استمع</button></div>`}
+function nextWord(){wordIndex++;showWord()}showWord();
+
+/* Finger tracing: reward only if the child's ink follows enough of the guide path. */
+let traceType='ar',traceIndex=0,traceAttempt=1,traceDrawing=false,traceInk=null,traceCtx=null;
+const traceSets={ar:['أ','ب','ت','ث','ج','ح','خ','د','ر','س','م','ن','هـ','و','ي'],en:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),num:Array.from({length:100},(_,i)=>String(i+1))};
+function traceTarget(){return traceSets[traceType][traceIndex%traceSets[traceType].length]}
+function setupTrace(){const c=$('traceCanvas');if(!c)return;traceCtx=c.getContext('2d');traceInk=document.createElement('canvas');traceInk.width=600;traceInk.height=320;drawTraceGuide();c.onpointerdown=traceStart;c.onpointermove=traceMove;c.onpointerup=traceEnd;c.onpointercancel=traceEnd;c.onpointerleave=traceEnd}
+function drawTraceGuide(){if(!traceCtx)return;traceCtx.clearRect(0,0,600,320);traceCtx.fillStyle='#fff';traceCtx.fillRect(0,0,600,320);traceCtx.save();traceCtx.font=traceType==='num'?'bold 180px Tajawal':'bold 220px Tajawal';traceCtx.textAlign='center';traceCtx.textBaseline='middle';traceCtx.direction=traceType==='ar'?'rtl':'ltr';traceCtx.fillStyle='#e4dafa';traceCtx.fillText(traceTarget(),300,160);traceCtx.restore();traceCtx.strokeStyle='#9b77df';traceCtx.lineWidth=7;traceCtx.setLineDash([3,13]);traceCtx.strokeRect(12,12,576,296);$('traceTitle').textContent='ارسم: '+traceTarget();$('traceFeedback').textContent='اتبع المسار الفاتح بإصبعك.';$('traceCount').textContent='المحاولة '+traceAttempt;let x=traceInk.getContext('2d');x.clearRect(0,0,600,320)}
+function tracePoint(e){let r=$('traceCanvas').getBoundingClientRect();return {x:(e.clientX-r.left)*600/r.width,y:(e.clientY-r.top)*320/r.height}}
+function traceStart(e){e.preventDefault();traceDrawing=true;let p=tracePoint(e),x=traceInk.getContext('2d');x.beginPath();x.moveTo(p.x,p.y);x.lineWidth=20;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#6b43ca';$('traceCanvas').setPointerCapture(e.pointerId)}
+function traceMove(e){if(!traceDrawing)return;e.preventDefault();let p=tracePoint(e),x=traceInk.getContext('2d');x.lineTo(p.x,p.y);x.stroke();traceCtx.drawImage(traceInk,0,0)}
+function traceEnd(){traceDrawing=false}
+function clearTrace(){traceAttempt++;drawTraceGuide()}
+function setTraceType(t){traceType=t;traceIndex=0;traceAttempt=1;setupTrace()}
+function nextTrace(){traceIndex++;traceAttempt=1;drawTraceGuide()}
+function checkTrace(){
+ let guide=document.createElement('canvas');guide.width=600;guide.height=320;let g=guide.getContext('2d');g.font=traceType==='num'?'bold 180px Tajawal':'bold 220px Tajawal';g.textAlign='center';g.textBaseline='middle';g.direction=traceType==='ar'?'rtl':'ltr';g.fillStyle='#000';g.fillText(traceTarget(),300,160);
+ let gd=g.getImageData(0,0,600,320).data,ink=traceInk.getContext('2d').getImageData(0,0,600,320).data;
+ let target=0,covered=0,inkCount=0;const mask=new Uint8Array(600*320);
+ for(let y=0;y<320;y++)for(let x=0;x<600;x++){let k=(y*600+x)*4;if(gd[k+3]>30){target++;mask[y*600+x]=1}if(ink[k+3]>20)inkCount++}
+ for(let y=0;y<320;y++)for(let x=0;x<600;x++){let k=(y*600+x)*4;if(ink[k+3]<20)continue;let found=false;for(let dy=-10;dy<=10&&!found;dy+=2)for(let dx=-10;dx<=10;dx+=2){let xx=x+dx,yy=y+dy;if(xx>=0&&xx<600&&yy>=0&&yy<320&&mask[yy*600+xx]){found=true;break}}if(found)covered++}
+ let ratio=covered/Math.max(1,target),density=inkCount/Math.max(1,target);
+ if(ratio>.12&&density>.06&&density<2.8){awardOnce('trace-'+traceType+'-'+traceIndex,3,'👏👏 أحسنت! تتبعت المسار بشكل جيد. حصلت على 3 نجوم!');$('traceFeedback').textContent='رائع! أتقنت المسار. جرّب الحرف التالي.';setTimeout(nextTrace,1300)}
+ else{$('traceFeedback').textContent='محاولة جميلة! اتبع الخط الفاتح ببطء وغطِّ جزءاً أكبر من المسار. لن نخسر أي نجوم.';toast('جرّب مرة أخرى، أنت تتعلم!')}
+}
+setupTrace();
+
+/* Adventure islands */
+const quests=[
+['🌴','جزيرة النخيل','اختر الفاكهة','🍎','🍎','🚗','🌙'],
+['🦕','وادي الديناصورات','كم 2 + 3؟','5','5','6','4'],
+['🚀','كوكب الفضاء','ما الذي يضيء نهاراً؟','الشمس','القمر','الشمس','مصباح'],
+['🐠','بحر الألوان','ما لون السماء غالباً؟','أزرق','أخضر','أزرق','وردي'],
+['🏰','قلعة الكلمات','اختر أول حرف من أرنب','أ','أ','م','س'],
+['🌋','بركان الأرقام','كم يساوي 10 + 4؟','14','14','12','15'],
+['🧚','غابة الحروف','أيها حرف إنجليزي؟','B','٢','B','🌸'],
+['🛸','مجرة الذكاء','أي شكل له ثلاثة أضلاع؟','مثلث','دائرة','مربع','مثلث'],
+['🐘','سافانا الحيوانات','أي حيوان له خرطوم؟','فيل','فيل','أسد','أرنب'],
+['🏔️','جبل الهمّة','كم عدد أيام الأسبوع؟','7','5','7','9'],
+['🪸','مدينة المرجان','ما عكس كلمة كبير؟','صغير','طويل','صغير','سريع'],
+['🏆','جزيرة الأبطال','ما الذي تحتاجه النبتة لتنمو؟','ماء وضوء','ماء وضوء','حلوى','ألعاب']
+];
+function questProgress(){data.questDone=data.questDone||[];return data.questDone.length}
+function buildAdventure(){let done=questProgress();$('adventureMap').innerHTML=quests.map((q,i)=>{let unlocked=i===0||data.questDone.includes('q'+(i-1));let complete=data.questDone.includes('q'+i);return `<div class="quest ${complete?'done':''} ${unlocked?'':'locked'}"><span class="qicon">${q[0]}</span><b>${i+1}. ${q[1]}</b><p>${complete?'🏅 مكتملة':unlocked?'مفتوحة':'🔒 مغلقة'}</p>${unlocked?`<button class="soft" onclick="playQuest(${i})">${complete?'إعادة اللعب':'ابدأ المغامرة'}</button>`:''}</div>`}).join('')}
+function playQuest(i){let q=quests[i];$('adventurePlay').innerHTML=`<div class="big">${q[0]}</div><h3>${q[1]}</h3><p>${q[2]}</p><div class="row">${[q[4],q[5],q[6]].sort(()=>Math.random()-.5).map(v=>`<button class="choice" onclick="questAnswer(${i},'${v.replace(/'/g,"\\'")}')">${v}</button>`).join('')}</div><p id="questMsg"></p>`}
+function questAnswer(i,v){let q=quests[i];if(v===q[4]){data.questDone=data.questDone||[];let first=!data.questDone.includes('q'+i);if(first){data.questDone.push('q'+i);data.stars+=5;save()}$('questMsg').textContent=first?'🏆 نجحت! حصلت على 5 نجوم وفتحت المرحلة التالية.':'أحسنت مجدداً! سبق أن حصلت على مكافأة هذه المرحلة.';buildAdventure()}else{$('questMsg').textContent='قريب جداً! فكّر وجرب مرة أخرى.'}}
+function waterGarden(){data.waterCount=(data.waterCount||0)+1;let stages=['🪴','🌱','🌿','🌷','🌻','🌳'];$('gardenView').textContent=stages[Math.min(5,Math.floor(data.waterCount/2))];$('gardenText').textContent='سقيت حديقتك '+data.waterCount+' مرات. استمر في العناية بها!';toast('شكراً لاعتنائك بالنبات 🌱')}
+
 let q=[['كم عدد أيام الأسبوع؟',['خمسة','سبعة','تسعة'],1],['ما لون الموز غالباً؟',['أزرق','أصفر','بنفسجي'],1],['كم عيناً للإنسان؟',['عينان','ثلاث','أربع'],0]];
-let qi=0;function quiz(){let z=q[qi%q.length];$('quizQ').textContent=z[0];$('quizOpts').innerHTML=z[1].map((v,i)=>`<button class="choice" onclick="quizAnswer(${i})">${v}</button>`).join('')}function quizAnswer(i){if(i===q[qi%q.length][2]){earn(1);toast('أحسنت! ⭐')}else toast('محاولة جميلة، جرّب ثانية');qi++;quiz()}quiz();
-let mem=['🐸','🐸','🐳','🐳'];mem.sort(()=>Math.random()-.5);let open=[],matched=[];function drawMem(){$('memory').innerHTML=mem.map((v,i)=>`<button class="choice" onclick="flip(${i})">${matched.includes(i)||open.includes(i)?v:'❔'}</button>`).join('')}function flip(i){if(open.length===2||matched.includes(i)||open.includes(i))return;open.push(i);drawMem();if(open.length===2){if(mem[open[0]]===mem[open[1]]){matched.push(...open);open=[];if(matched.length===4){earn(2);toast('رائع! فزت بنجمتين ⭐⭐');setTimeout(()=>{matched=[];mem.sort(()=>Math.random()-.5);drawMem()},1200)}}else setTimeout(()=>{open=[];drawMem()},700)}}drawMem();render();
+let qi=0;function quiz(){let z=q[qi%q.length];$('quizQ').textContent=z[0];$('quizOpts').innerHTML=z[1].map((v,i)=>`<button class="choice" onclick="quizAnswer(${i})">${v}</button>`).join('')}function quizAnswer(i){if(i===q[qi%q.length][2]){awardOnce('quiz-'+(qi%q.length),1,'إجابة صحيحة! نجمة ⭐')}else toast('محاولة جميلة، جرّب ثانية');qi++;quiz()}quiz();
+let mem=['🐸','🐸','🐳','🐳'];mem.sort(()=>Math.random()-.5);let open=[],matched=[];function drawMem(){$('memory').innerHTML=mem.map((v,i)=>`<button class="choice" onclick="flip(${i})">${matched.includes(i)||open.includes(i)?v:'❔'}</button>`).join('')}function flip(i){if(open.length===2||matched.includes(i)||open.includes(i))return;open.push(i);drawMem();if(open.length===2){if(mem[open[0]]===mem[open[1]]){matched.push(...open);open=[];if(matched.length===4){awardOnce('memory-perfect',2,'أكملت لعبة الذاكرة! نجمتان ⭐⭐');setTimeout(()=>{matched=[];mem.sort(()=>Math.random()-.5);drawMem()},1200)}}else setTimeout(()=>{open=[];drawMem()},700)}}drawMem();buildAdventure();render();
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
