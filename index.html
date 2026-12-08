@@ -1,100 +1,88 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#5dc8ff"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="عالم الأطفال">
-<link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>عالم الأطفال | Kids World</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7558d8"><title>عالم الأطفال | Kids World</title>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--ink:#35234e;--pink:#ff65ad;--blue:#56baff;--gold:#ffd45e;--purple:#9b73ed;--mint:#62d9bd}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(#6bcfff 0%,#bceeff 34%,#e8ffd9 68%,#fff0c9 100%);min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#fff 1.5px,transparent 2px);background-size:34px 34px}
-header{position:relative;padding:16px 14px 25px;text-align:center;background:linear-gradient(135deg,#42b8f5,#a4e9ff 50%,#fbd4ef);border-bottom:7px solid #ffffff88;box-shadow:0 8px 18px #4b87aa35;overflow:hidden}
-header:before,header:after{content:"☁️";position:absolute;font-size:54px;opacity:.75;top:5px}header:before{left:5%}header:after{right:5%}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:auto;gap:8px}.profile,.tools button{border:3px solid white;border-radius:18px;background:linear-gradient(#fff,#ffe5f3);box-shadow:0 5px 0 #d99cc3;color:#5d3b80;font-weight:900;padding:9px 12px}
-.tools{display:flex;gap:7px}.tools button{font-size:20px;padding:8px 12px;cursor:pointer}
-h1{font-size:clamp(31px,7vw,53px);margin:10px 0 0;color:#7438b3;text-shadow:0 3px #fff,0 6px 0 #ffffff66;font-weight:1000;letter-spacing:-1px}
-.tag{margin:0;font-weight:900;color:#704e91;font-size:15px}
-.mascots{font-size:clamp(43px,10vw,76px);margin:0 auto 2px;filter:drop-shadow(0 5px 2px #fff8);line-height:1.2}
-.welcome{max-width:960px;margin:14px auto 0;background:#fff8d9;border:3px solid white;border-radius:22px;padding:9px 14px;box-shadow:0 5px 0 #d7ad5d;color:#6c4a76;font-weight:900}
-main{max-width:1050px;margin:20px auto;padding:0 13px 35px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:14px 3px}.sectionhead h2{margin:0;font-size:21px}.sectionhead span{font-size:12px;font-weight:800;color:#6b6890}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-@media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.card{border:0;padding:0;background:transparent;cursor:pointer;min-width:0;filter:drop-shadow(0 7px 4px #526f7335);transition:transform .15s}
-.card:active{transform:translateY(4px) scale(.98)}.card img{width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;border-radius:22px;border:3px solid white;display:block;box-shadow:inset 0 0 0 2px #ffffff88}
-.card .fallback{display:none}
-.panel{display:none;background:linear-gradient(145deg,#fff,#f5f0ff);border:4px solid white;border-radius:26px;padding:16px;margin-top:18px;box-shadow:0 9px 0 #8d7acb44,0 15px 24px #6d5b9730}.panel.show{display:block}
-.back{border:0;border-radius:15px;background:linear-gradient(#fff,#e5d8ff);box-shadow:0 4px 0 #b29adf;padding:9px 14px;font-weight:900;color:#60458b;cursor:pointer}
-.panel h2{font-size:24px;margin:12px 0 5px}.intro{font-weight:750;color:#716284}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:9px;margin:14px 0}
-.chip{border:3px solid white;border-radius:18px;background:linear-gradient(145deg,#fff8ce,#ffcfeb);box-shadow:0 4px 0 #d8b8d2;padding:10px 4px;cursor:pointer;color:#4c376d;font-weight:900;min-height:82px}
-.chip b{font-size:29px;display:block}.chip small{font-size:12px}
-.feature{background:linear-gradient(130deg,#e4f8ff,#ffe9f5);border:3px solid white;border-radius:22px;padding:14px;margin:12px 0;text-align:center;box-shadow:0 5px 0 #b6a5dc66}
-.heroitem{font-size:72px;line-height:1.2}.big{font-size:76px;color:#7b4cbb;font-weight:1000}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:12px 0}
-.action{border:2px solid white;border-radius:16px;background:linear-gradient(#ffe789,#ffbd54);box-shadow:0 4px 0 #d49b43;padding:11px 15px;font-weight:900;color:#54386f;cursor:pointer}
-.action.blue{background:linear-gradient(#b5eaff,#6fc8ff);box-shadow:0 4px 0 #4796c7}
-.story{background:#fff8e7;border:2px solid white;border-radius:19px;padding:13px;margin:12px 0;line-height:1.9;font-weight:700}
-.storypic{font-size:58px;text-align:center}.choicegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.choice{border:3px solid white;border-radius:17px;background:#e8f7ff;padding:13px;font-size:17px;font-weight:900;box-shadow:0 4px 0 #b6d9ec;cursor:pointer}
-canvas{width:100%;height:220px;background:white;border:3px dashed #aa8ce5;border-radius:20px;touch-action:none}
-footer{text-align:center;font-weight:800;color:#6c6392;padding:22px 10px}
-@media(min-width:680px){.card img{aspect-ratio:1.55}}
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root{--purple:#7657d7;--pink:#ff8fbd;--yellow:#ffd66b;--mint:#80dfc4;--ink:#3e3560}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,system-ui,sans-serif;background:linear-gradient(140deg,#f8eaff,#e8f8ff 55%,#fff5db);color:var(--ink)}
+header{padding:24px 18px 30px;background:linear-gradient(120deg,#7959d8,#a47be9 55%,#ff9bc3);color:white;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+header:after{content:"✦　✧　✦　✧";position:absolute;left:10px;top:15px;font-size:30px;opacity:.45}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1000px;margin:auto}
+.brand{font-size:27px;font-weight:900}.sub{opacity:.9;font-size:14px}.stars{background:#ffffff30;border:1px solid #ffffff55;padding:9px 13px;border-radius:20px;font-weight:800}
+.hero{max-width:1000px;margin:25px auto 0;display:flex;align-items:center;gap:18px}.hero .emoji{font-size:76px;filter:drop-shadow(0 8px 6px #49318a44)}h1{font-size:clamp(25px,5vw,38px);margin:0 0 5px}.hero p{margin:0;line-height:1.7}
+main{max-width:1000px;margin:20px auto;padding:0 14px 40px}.welcome{background:#fff;border-radius:24px;padding:17px;box-shadow:0 8px 25px #6041a018;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button,.tile{font:inherit;cursor:pointer;border:0}.primary{background:var(--purple);color:white;padding:11px 17px;border-radius:16px;font-weight:800}.soft{background:#f1eaff;color:#6147b7;padding:10px 14px;border-radius:14px;font-weight:800}
+h2{font-size:22px;margin:25px 4px 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.tile{background:#fff;border-radius:22px;padding:17px 12px;text-align:center;box-shadow:0 6px 18px #6041a012;transition:.18s;border:2px solid transparent;color:var(--ink)}
+.tile:active{transform:scale(.97)}.tile .ico{font-size:37px;display:block;margin-bottom:7px}.tile b{font-size:16px}.tile small{display:block;color:#82799c;margin-top:5px}
+.panel{background:#fff;border-radius:24px;padding:18px;box-shadow:0 7px 22px #6041a014;margin-top:14px}.hidden{display:none}.back{margin-bottom:12px}.panel h2{margin:4px 0 12px}.pill{display:inline-block;background:#f1eaff;color:#684bb9;padding:6px 12px;border-radius:30px;margin:4px;font-weight:700}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.choice{background:#fff2d1;border-radius:14px;padding:10px 14px;margin:5px}.choice:focus,.tile:focus{outline:3px solid #8c71e8}
+.cardlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.info{background:#f8f5ff;border-radius:16px;padding:13px;line-height:1.8}.big{font-size:44px}.progress{height:12px;background:#eee8ff;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#82dfc3,#8d73e8);width:0}
+footer{text-align:center;color:#8b82a7;padding:22px;font-size:13px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#44366f;color:white;padding:12px 18px;border-radius:18px;display:none;z-index:9;box-shadow:0 5px 20px #0002}
+input{font:inherit;border:2px solid #e9e1fa;border-radius:12px;padding:10px;max-width:100%}
+@media(max-width:520px){.hero .emoji{font-size:55px}.brand{font-size:22px}}
 </style></head>
 <body>
-<header>
- <div class="top"><div class="profile">👑 مرحبًا يا بطل</div><div class="tools"><button onclick="say('أهلًا بك في عالم الأطفال')">🔊</button><button onclick="showSettings()">⚙️</button><button onclick="say('أنت بطل رائع')">⭐</button></div></div>
- <div class="mascots">👧🏻 🐰 👦🏻</div><h1>عالم الأطفال 🌈</h1><p class="tag">نتعلّم .. نلعب .. ونكبر معًا</p>
- <div class="welcome">✨ كل يوم مغامرة جديدة.. هيا نكتشف عالمنا! ✨</div>
-</header>
+<header><div class="top"><div><div class="brand">🌈 عالم الأطفال</div><div class="sub">نتعلّم ونلعب ونكبر بالمعرفة</div></div><div class="stars">⭐ <span id="starCount">0</span></div></div>
+<div class="hero"><div class="emoji" id="heroAvatar">🧒🏻</div><div><h1>أهلاً بك في عالمك الجميل!</h1><p>هنا كل يوم مغامرة جديدة، وكل إنجاز يستحق نجمة ✨</p></div></div></header>
 <main>
- <div class="sectionhead"><h2>🎠 اختر مغامرتك</h2><span>اضغط على العالم للدخول</span></div>
- <div class="grid" id="home">
-  <button class="card" onclick="open('stories')"><img src="assets/stories.jpg" alt="القصص المصورة"></button>
-  <button class="card" onclick="open('english')"><img src="assets/english.jpg" alt="الحروف الإنجليزية"></button>
-  <button class="card" onclick="open('arabic')"><img src="assets/arabic.jpg" alt="الحروف العربية"></button>
-  <button class="card" onclick="open('numbers')"><img src="assets/numbers.jpg" alt="الأرقام"></button>
-  <button class="card" onclick="open('art')"><img src="assets/art.jpg" alt="الرسم والتلوين"></button>
-  <button class="card" onclick="open('science')"><img src="assets/science.jpg" alt="العلوم"></button>
-  <button class="card" onclick="open('math')"><img src="assets/math.jpg" alt="الرياضيات"></button>
-  <button class="card" onclick="open('animals')"><img src="assets/animals.jpg" alt="الحيوانات"></button>
-  <button class="card" onclick="open('words')"><img src="assets/words.jpg" alt="الكلمات والصور"></button>
-  <button class="card" onclick="open('islam')"><img src="assets/islam.jpg" alt="الإسلاميات"></button>
-  <button class="card" onclick="open('games')"><img src="assets/games.jpg" onerror="this.src='assets/animals.jpg'" alt="الألعاب"></button>
-  <button class="card" onclick="open('daily')"><img src="assets/daily.jpg" onerror="this.src='assets/stories.jpg'" alt="المهام اليومية"></button>
- </div>
- <section class="panel" id="panel"><button class="back" onclick="home()">↩ الرجوع إلى العوالم</button><div id="content"></div></section>
- <footer>💖 عالم الأطفال — تعلّم واكتشف وابتسم 💖</footer>
-</main>
+<div id="home">
+<div class="welcome"><div><b>مستعد لمغامرة اليوم؟ 🚀</b><div style="color:#82799c;margin-top:5px">اختر ركنك المفضل وابدأ الاستكشاف</div></div><button class="primary" onclick="daily()">🎯 مهمة اليوم</button></div>
+<h2>🌟 اكتشف عالمك</h2><div class="grid">
+<button class="tile" onclick="openPage('academy')"><span class="ico">🔤</span><b>أكاديمية الحروف</b><small>عربي وإنجليزي وأرقام</small></button>
+<button class="tile" onclick="openPage('games')"><span class="ico">🧩</span><b>مدينة الألعاب</b><small>ذاكرة وأسئلة وألغاز</small></button>
+<button class="tile" onclick="openPage('faith')"><span class="ico">🕌</span><b>ركن الإيمان</b><small>وضوء وصلاة وأذكار</small></button>
+<button class="tile" onclick="openPage('stories')"><span class="ico">📚</span><b>حكايات مسموعة</b><small>قصص قصيرة بصوت الجهاز</small></button>
+<button class="tile" onclick="openPage('garden')"><span class="ico">🌱</span><b>حديقتي</b><small>ازرع مع إنجازاتك</small></button>
+<button class="tile" onclick="openPage('room')"><span class="ico">🏡</span><b>غرفتي</b><small>اختر شخصيتك وزيّن عالمك</small></button>
+<button class="tile" onclick="openPage('island')"><span class="ico">🏝️</span><b>جزيرة المغامرات</b><small>مهام وكنوز</small></button>
+<button class="tile" onclick="openPage('world')"><span class="ico">🌍</span><b>حول العالم</b><small>حيوانات وفضاء وطبيعة</small></button>
+<button class="tile" onclick="openPage('safety')"><span class="ico">🛡️</span><b>أنا بأمان</b><small>سلامتي في كل مكان</small></button>
+<button class="tile" onclick="openPage('feelings')"><span class="ico">💗</span><b>مشاعري</b><small>أتعرف على مشاعري</small></button>
+</div>
+<div class="panel"><b>🏆 تقدّمك الجميل</b><p>نجومك تساعد حديقتك على النمو!</p><div class="progress"><span id="progressBar"></span></div><small id="progressText">ابدأ بجمع النجوم</small></div>
+</div>
+<section id="academy" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🔤 أكاديمية الحروف</h2><p>اضغط على الحرف أو الرقم لتسمع اسمه.</p><div class="row" id="letters"></div><h3>English letters</h3><div class="row" id="english"></div><h3>الأرقام</h3><div class="row" id="numbers"></div></section>
+<section id="games" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🧩 مدينة الألعاب</h2><div class="cardlist"><div class="info"><b>اختبار سريع</b><p id="quizQ">كم عدد أيام الأسبوع؟</p><div id="quizOpts"></div></div><div class="info"><b>لعبة الذاكرة</b><p>اضغط بطاقتين وحاول إيجاد المتشابه.</p><div id="memory" class="row"></div></div><div class="info"><b>لغز اليوم</b><p>شيء نراه في السماء ليلاً ويضيء، ما هو؟</p><button class="soft" onclick="toast('الإجابة: القمر 🌙')">اكشف الإجابة</button></div></div></section>
+<section id="faith" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🕌 ركن الإيمان</h2><div class="cardlist">
+<div class="info"><b>💧 خطوات الوضوء</b><ol><li>النية والتسمية.</li><li>غسل الكفين ثلاثاً.</li><li>المضمضة والاستنشاق.</li><li>غسل الوجه ثلاثاً.</li><li>غسل اليدين إلى المرفقين.</li><li>مسح الرأس والأذنين.</li><li>غسل القدمين إلى الكعبين.</li></ol><small>تعلمها مع ولي أمرك أو معلمك، فالتفاصيل قد تختلف في بعض المسائل.</small></div>
+<div class="info"><b>🕋 الصلوات المفروضة</b><p>الفجر: ركعتان<br>الظهر: أربع ركعات<br>العصر: أربع ركعات<br>المغرب: ثلاث ركعات<br>العشاء: أربع ركعات</p><p>الصلاة عبادة نتعلمها بهدوء ونحافظ عليها.</p></div>
+<div class="info"><b>🌙 أذكار النوم</b><p>باسمك اللهم أموت وأحيا.</p><button class="soft" onclick="speak('باسمك اللهم أموت وأحيا')">🔊 استمع</button></div>
+<div class="info"><b>🏠 ذكر دخول المنزل</b><p>بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا.</p><button class="soft" onclick="speak('بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا')">🔊 استمع</button></div>
+<div class="info"><b>🍎 آداب الطعام والشراب</b><p>أقول بسم الله، آكل بيدي اليمنى، وآكل مما يليني، ولا أسرف.</p><button class="soft" onclick="speak('أقول بسم الله، آكل بيدي اليمنى، وآكل مما يليني، ولا أسرف')">🔊 استمع</button></div>
+<div class="info"><b>☀️ ذكر الاستيقاظ</b><p>الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.</p><button class="soft" onclick="speak('الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور')">🔊 استمع</button></div></div></section>
+<section id="stories" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>📚 حكايات مسموعة</h2><div class="info"><b>الأرنب والسلحفاة 🐰🐢</b><p id="story">كان أرنب سريع يحب التفاخر، وتحدّى سلحفاة هادئة في سباق. واصلت السلحفاة طريقها دون توقف حتى وصلت إلى النهاية. تعلمنا القصة أن المثابرة أهم من التفاخر.</p><button class="primary" onclick="speak(document.getElementById('story').innerText)">🔊 اقرأ القصة</button><button class="soft" onclick="speechSynthesis.cancel()">إيقاف الصوت</button></div><p><small>الصوت يعتمد على إمكانيات اللغة الموجودة في جهازك.</small></p></section>
+<section id="garden" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🌱 حديقتي السعيدة</h2><p>كلما جمعت نجومًا أكثر، كبرت حديقتك!</p><div class="big" id="gardenView">🪴</div><p id="gardenText">ابدأ بجمع النجوم لتنمو حديقتك.</p><button class="primary" onclick="earn(1);toast('سقيت نبتتك! 🌱')">💧 اسقِ النبتة (نجمة)</button></section>
+<section id="room" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🏡 غرفتي وشخصيتي</h2><p>اختر الشخصية التي تمثلك:</p><div class="row"><button class="choice" onclick="avatar('🧒🏻')">🧒🏻</button><button class="choice" onclick="avatar('👧🏻')">👧🏻</button><button class="choice" onclick="avatar('🐱')">🐱</button><button class="choice" onclick="avatar('🐼')">🐼</button><button class="choice" onclick="avatar('🦊')">🦊</button></div><h3>زينة الغرفة</h3><div class="row"><button class="choice" onclick="decorate('🛏️')">🛏️ سرير</button><button class="choice" onclick="decorate('🪟')">🪟 نافذة</button><button class="choice" onclick="decorate('🪴')">🪴 نبتة</button><button class="choice" onclick="decorate('⭐')">⭐ نجمة</button></div><div class="info"><div class="big" id="roomView">🛏️ 🪟 🪴 ⭐</div><small>اختياراتك تُحفظ على هذا الجهاز.</small></div></section>
+<section id="island" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🏝️ جزيرة المغامرات</h2><p>أكمل التحدي لتحصل على نجمة.</p><div class="info"><div class="big">🗺️ 🏝️ 🏴‍☠️</div><b>مهمة الكنز</b><p>ما الكوكب الذي نعيش عليه؟</p><button class="choice" onclick="answer(this,true)">الأرض 🌍</button><button class="choice" onclick="answer(this,false)">المريخ 🔴</button><button class="choice" onclick="answer(this,false)">زحل 🪐</button></div></section>
+<section id="world" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🌍 حول العالم</h2><div class="cardlist"><div class="info"><div class="big">🦁</div><b>الحيوانات</b><p>الأسد حيوان قوي يعيش في مجموعات تسمى الزمرة.</p><button class="soft" onclick="speak('الأسد حيوان قوي يعيش في مجموعات تسمى الزمرة')">🔊 استمع</button></div><div class="info"><div class="big">🪐</div><b>الفضاء</b><p>الشمس نجم يمد الأرض بالضوء والحرارة.</p><button class="soft" onclick="speak('الشمس نجم يمد الأرض بالضوء والحرارة')">🔊 استمع</button></div><div class="info"><div class="big">🌳</div><b>النباتات</b><p>تحتاج النباتات إلى الماء والضوء والهواء لتنمو.</p><button class="soft" onclick="speak('تحتاج النباتات إلى الماء والضوء والهواء لتنمو')">🔊 استمع</button></div></div></section>
+<section id="safety" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>🛡️ أنا بأمان</h2><div class="cardlist"><div class="info">👨‍👩‍👧 إذا شعرت بالخوف أو الحيرة، أخبر شخصاً بالغاً تثق به.</div><div class="info">🚦 أعبر الطريق مع شخص بالغ ومن ممر المشاة.</div><div class="info">🔐 لا تشارك اسمك الكامل أو عنوانك أو كلمة مرورك مع الغرباء على الإنترنت.</div><div class="info">🧸 من حقك أن تقول «لا» وأن تطلب المساعدة إذا أزعجك شيء.</div></div></section>
+<section id="feelings" class="panel hidden"><button class="soft back" onclick="home()">← الرئيسية</button><h2>💗 كيف أشعر اليوم؟</h2><p>كل المشاعر مهمة، ويمكننا التحدث عنها.</p><div class="row"><button class="choice" onclick="feeling('سعيد 😊')">سعيد 😊</button><button class="choice" onclick="feeling('حزين 😢')">حزين 😢</button><button class="choice" onclick="feeling('قلق 😟')">قلق 😟</button><button class="choice" onclick="feeling('متحمس 🤩')">متحمس 🤩</button></div><div class="info" id="feelingMsg">اختر الشعور الذي يشبه يومك.</div></section>
+<footer>صُنع بحب للتعلّم والمرح 💜 · عالم الأطفال</footer></main><div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
-const ar=[['أ','أسد','🦁'],['ب','بطة','🦆'],['ت','تفاحة','🍎'],['ث','ثعلب','🦊'],['ج','جمل','🐪'],['ح','حصان','🐴'],['خ','خروف','🐑'],['د','دب','🐻'],['ذ','ذرة','🌽'],['ر','رمان','🍎'],['ز','زهرة','🌸'],['س','سمكة','🐠'],['ش','شمس','☀️'],['ص','صقر','🦅'],['ض','ضفدع','🐸'],['ط','طائرة','✈️'],['ظ','ظبي','🦌'],['ع','عنب','🍇'],['غ','غيمة','☁️'],['ف','فراشة','🦋'],['ق','قمر','🌙'],['ك','كرة','⚽'],['ل','ليمون','🍋'],['م','موز','🍌'],['ن','نجمة','⭐'],['هـ','هلال','🌙'],['و','وردة','🌹'],['ي','يد','✋']];
-const en='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((a,i)=>[a,['Apple','Ball','Cat','Dog','Egg','Fish','Grape','Hat','Ice cream','Juice','Kite','Lion','Moon','Nose','Orange','Pencil','Queen','Rabbit','Sun','Tree','Umbrella','Violin','Water','Xylophone','Yo-yo','Zebra'][i],['🍎','⚽','🐱','🐶','🥚','🐟','🍇','🎩','🍦','🧃','🪁','🦁','🌙','👃','🍊','✏️','👑','🐰','☀️','🌳','☂️','🎻','💧','🎼','🪀','🦓'][i]]);
-const words=[['أرنب','Rabbit','🐰'],['تفاحة','Apple','🍎'],['قطة','Cat','🐱'],['شمس','Sun','☀️'],['كتاب','Book','📘'],['زهرة','Flower','🌷'],['سمكة','Fish','🐠'],['موز','Banana','🍌'],['سيارة','Car','🚗'],['قمر','Moon','🌙'],['ماء','Water','💧'],['مدرسة','School','🏫']];
-function say(t){if(!('speechSynthesis'in window)){alert('الصوت غير مدعوم في هذا المتصفح. افتحي الموقع في Safari وحدّثي النظام.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=/[A-Za-z]/.test(t)&&!/[ء-ي]/.test(t)?'en-US':'ar-SA';u.rate=.82;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang===u.lang)||voices.find(x=>x.lang.startsWith(u.lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}
-function open(id){$('home').style.display='none';$('panel').classList.add('show');let title='',body='';
-if(id==='arabic'||id==='english'){let data=id==='arabic'?ar:en;title=id==='arabic'?'عالم الحروف العربية':'English Letters';body='<p class="intro">اختر بطاقة الحرف، شاهد الصورة، ثم استمع وكرر.</p><div class="chips">'+data.map((x,i)=>`<button class="chip" onclick="letter('${id}',${i})"><b>${x[0]}</b><small>${x[1]} ${x[2]}</small></button>`).join('')+'</div><div id="detail"></div>'}
-if(id==='numbers'){title='عالم الأرقام 🔢';body='<p class="intro">من صفر إلى عشرين! اضغط الرقم لتسمع اسمه وتشاهد العد.</p><div class="chips">'+Array.from({length:21},(_,i)=>`<button class="chip" onclick="number(${i})"><b>${i}</b><small>${['⭐','🍎','🧸','🌼','🐠'][i%5].repeat(Math.min(i,5)||1)}</small></button>`).join('')+'</div><div id="detail"></div>'}
-if(id==='words'){title='الكلمات والصور 🍓';body='<div class="chips">'+words.map(x=>`<button class="chip" onclick="say('${x[0]}، ${x[1]}')"><b>${x[2]}</b><small>${x[0]}<br>${x[1]} 🔊</small></button>`).join('')+'</div>'}
-if(id==='stories'){title='حكايات مصوّرة 📚';body='<article class="story"><div class="storypic">🐰🥕🌳</div><h3>الأرنب والجزرة</h3><p>خرج الأرنب الصغير إلى الحديقة، فوجد جزرة جميلة. اعتنى بالنبتة وسقاها، ثم شارك الجزرة مع صديقه. تعلّم أن المشاركة تجعل الفرح أكبر.</p><button class="action" onclick="say(\'خرج الأرنب الصغير إلى الحديقة فوجد جزرة جميلة. اعتنى بالنبتة وسقاها ثم شارك الجزرة مع صديقه. تعلّم أن المشاركة تجعل الفرح أكبر.\')">🔊 استمع للقصة</button></article><article class="story"><div class="storypic">🐢🌻🌈</div><h3>السلحفاة المثابرة</h3><p>زرعت سلحفاة صغيرة بذرة، واعتنت بها كل يوم. ومع الوقت كبرت النبتة وصارت زهرة جميلة. عرفت أن الصبر والمحاولة يساعداننا على التعلم.</p><button class="action" onclick="say(\'زرعت سلحفاة صغيرة بذرة واعتنت بها كل يوم. ومع الوقت كبرت النبتة وصارت زهرة جميلة. عرفت أن الصبر والمحاولة يساعداننا على التعلم.\')">🔊 استمع للقصة</button></article>'}
-if(id==='games'){title='مدينة الألعاب 🎮';body='<div class="feature"><div class="heroitem">🐱 🐶 🐰</div><h3>من الحيوان الذي يقول مواء؟</h3><div class="choicegrid"><button class="choice" onclick="quiz(false)">🐶 الكلب</button><button class="choice" onclick="quiz(true)">🐱 القطة</button></div><p id="feedback">اختر الإجابة الصحيحة لتحصل على نجمة ⭐</p></div><button class="action blue" onclick="memory()">🎴 ابدأ لعبة الذاكرة</button><div id="mem"></div>'}
-if(id==='art'){title='مرسم الأصدقاء 🎨';body='<p class="intro">ارسم بإصبعك أو بالقلم، واصنع لوحة من خيالك.</p><canvas id="paint" width="900" height="420"></canvas><div class="actions"><button class="action" onclick="clearPaint()">مسح اللوحة</button><button class="action" onclick="colorPaint(\'#ff5b9b\')">وردي</button><button class="action blue" onclick="colorPaint(\'#328fe8\')">أزرق</button><button class="action" onclick="colorPaint(\'#38b66a\')">أخضر</button></div>'}
-if(id==='math'){title='مملكة الرياضيات ➕';body='<div class="feature"><div class="heroitem">🍎🍎 + 🍎🍎🍎</div><h3>كم يساوي ٢ + ٣ ؟</h3><div class="choicegrid"><button class="choice" onclick="math(4)">٤</button><button class="choice" onclick="math(5)">٥</button><button class="choice" onclick="math(6)">٦</button></div><p id="mathfeed"></p></div>'}
-if(id==='science'){title='مختبر المستكشفين 🔬';body='<div class="chips"><div class="chip"><b>🌱</b><small>النبات يحتاج ماء وضوءًا</small></div><div class="chip"><b>🌈</b><small>قوس قزح يظهر مع قطرات الماء وضوء الشمس</small></div><div class="chip"><b>🌍</b><small>الأرض كوكب نعيش عليه</small></div><div class="chip"><b>🦋</b><small>الفراشة تبدأ حياتها يرقة</small></div><div class="chip"><b>🐝</b><small>النحل يساعد الأزهار</small></div><div class="chip"><b>💧</b><small>الماء مهم للحياة</small></div></div>'}
-if(id==='animals'){title='مملكة الحيوانات 🦁';body='<div class="chips">'+[['أسد','Lion','🦁'],['فيل','Elephant','🐘'],['زرافة','Giraffe','🦒'],['أرنب','Rabbit','🐰'],['قطة','Cat','🐱'],['سمكة','Fish','🐠'],['دب','Bear','🐻'],['فراشة','Butterfly','🦋']].map(x=>`<button class="chip" onclick="say('${x[0]}، ${x[1]}')"><b>${x[2]}</b><small>${x[0]}<br>${x[1]} 🔊</small></button>`).join('')+'</div>'}
-if(id==='islam'){title='حديقة القيم الإسلامية 🌙';body='<article class="story"><div class="storypic">🕌🌙</div><h3>أذكار نتعلمها</h3><p>بسم الله</p><button class="action" onclick="say(\'بسم الله\')">🔊 استمع</button><p>الحمد لله</p><button class="action" onclick="say(\'الحمد لله\')">🔊 استمع</button><p>سبحان الله</p><button class="action" onclick="say(\'سبحان الله\')">🔊 استمع</button></article><article class="story"><h3>آداب جميلة</h3><p>🌼 نلقي السلام، ونحترم الآخرين، ونرفق بالصغير، ونحافظ على النظافة، ونشكر من يساعدنا.</p><button class="action" onclick="say(\'نلقي السلام ونحترم الآخرين ونرفق بالصغير ونحافظ على النظافة ونشكر من يساعدنا\')">🔊 استمع</button><p><small>هذا قسم تمهيدي؛ لم تُضف آيات أو تفسيرات قبل مراجعتها من مصادر موثوقة.</small></p></article>'}
-if(id==='daily'){title='مغامرات اليوم ⭐';body='<p class="intro">أنجز ما تستطيع، وكل خطوة تستحق التشجيع.</p>'+['أستمع إلى قصة 📚','أتعلم حرفًا جديدًا 🔤','أرتب ألعابي 🧸','أساعد أسرتي 💗','أرسم لوحة 🎨','أتعلم ذكرًا 🌙'].map(x=>`<label class="story" style="display:block"><input type="checkbox" onchange="tasks()"> ${x}</label>`).join('')+'<div id="taskcount">نجومك: 0 ⭐</div>'}
-$('content').innerHTML='<h2>'+title+'</h2>'+body;if(id==='art')initPaint()}
-function home(){$('panel').classList.remove('show');$('home').style.display='grid';$('content').innerHTML=''}
-function letter(id,i){let x=(id==='arabic'?ar:en)[i];$('detail').innerHTML=`<div class="feature"><div class="big">${x[0]}</div><div class="heroitem">${x[2]}</div><h3>${x[1]}</h3><div class="actions"><button class="action" onclick="say('${x[0]}')">🔊 اسمع الحرف</button><button class="action blue" onclick="say('${x[1]}')">🗣️ اسمع الكلمة</button></div></div>`}
-function number(n){$('detail').innerHTML=`<div class="feature"><div class="big">${n}</div><div class="heroitem">${n? '⭐'.repeat(Math.min(n,10)):'⭕'}</div><div class="actions"><button class="action" onclick="say('${n}')">🔊 بالعربية</button><button class="action blue" onclick="say('Number ${n}')">🔊 بالإنجليزية</button></div></div>`}
-function quiz(ok){$('feedback').textContent=ok?'أحسنت! هذه هي القطة ⭐':'محاولة جميلة، جرّب مرة أخرى 💛';if(ok)say('أحسنت، إجابة صحيحة')}
-function math(n){$('mathfeed').textContent=n===5?'رائع! اثنان زائد ثلاثة يساوي خمسة ⭐':'حاول مرة أخرى، عدّ التفاحات';if(n===5)say('رائع، خمسة')}
-function memory(){let a=['🐰','🍎','⭐','🐰','🍎','⭐'].sort(()=>Math.random()-.5);$('mem').innerHTML='<div class="chips">'+a.map((v,i)=>`<button class="chip" onclick="this.innerHTML='<b>${v}</b>';this.disabled=true"><b>❔</b></button>`).join('')+'</div><p>اكشف البطاقات وابحث عن الصور المتشابهة.</p>'}
-let canvas,ctx,drawing=false;function initPaint(){canvas=$('paint');ctx=canvas.getContext('2d');ctx.lineWidth=9;ctx.lineCap='round';ctx.strokeStyle='#ff5b9b';let p=e=>{let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}};canvas.onpointerdown=e=>{drawing=true;let q=p(e);ctx.beginPath();ctx.moveTo(q.x,q.y)};canvas.onpointermove=e=>{if(!drawing)return;let q=p(e);ctx.lineTo(q.x,q.y);ctx.stroke()};canvas.onpointerup=()=>drawing=false;canvas.onpointercancel=()=>drawing=false}
-function clearPaint(){ctx&&ctx.clearRect(0,0,canvas.width,canvas.height)}function colorPaint(c){if(ctx)ctx.strokeStyle=c}
-function tasks(){let n=document.querySelectorAll('#content input:checked').length;$('taskcount').textContent='نجومك: '+n+' ⭐'}
-function showSettings(){alert('إعدادات الصوت: استخدم أزرار الاستماع داخل الأقسام. يعتمد الصوت على أصوات Safari المتاحة في جهازك.')}
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+let data=JSON.parse(localStorage.getItem('kwdata')||'{"stars":0,"avatar":"🧒🏻","decor":["🛏️","🪟","🪴","⭐"]}');
+function save(){localStorage.setItem('kwdata',JSON.stringify(data));render()}
+function render(){$('starCount').textContent=data.stars;$('heroAvatar').textContent=data.avatar;$('roomView').textContent=data.decor.join(' ');let level=Math.min(100,data.stars*10);$('progressBar').style.width=level+'%';$('progressText').textContent=data.stars+' نجمة · '+(data.stars>=10?'أنت بطل رائع!':'واصل التقدم!');let n=Math.min(5,Math.floor(data.stars/2));$('gardenView').textContent=['🪴','🌱','🌿','🌷','🌻','🌳'][n];$('gardenText').textContent=['نبتتك تنتظر أول نجمة!','بدأت تنمو!','أصبحت خضراء!','ظهرت زهرة جميلة!','حديقتك مليئة بالأزهار!','يا لها من شجرة رائعة!'][n]}
+function openPage(id){$('home').classList.add('hidden');document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo(0,0)}
+function home(){$('home').classList.remove('hidden');document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));window.scrollTo(0,0)}
+function toast(t){let e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2100)}
+function earn(n){data.stars+=n;save()}
+function speak(t){if(!('speechSynthesis'in window)){toast('الصوت غير مدعوم في هذا المتصفح');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.85;speechSynthesis.speak(u)}
+function avatar(a){data.avatar=a;save();toast('هذه شخصيتك الجديدة!')}
+function decorate(a){data.decor.push(a);save();toast('أضفت زينة لغرفتك!')}
+function answer(btn,ok){if(ok){earn(1);toast('إجابة صحيحة! نجمة لك ⭐')}else toast('حاول مرة أخرى، أنت تستطيع!')}
+function feeling(t){$('feelingMsg').textContent='أشعر أنك '+t+'. تحدث مع شخص تثق به إذا أردت مشاركة ما بداخلك.'}
+function daily(){toast('مهمتك: تعلّم شيئاً جديداً وساعد في عمل لطيف اليوم! 💛')}
+const ar='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split(''),en='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),nums='٠١٢٣٤٥٦٧٨٩'.split('');
+function build(arr,id){$(id).innerHTML=arr.map(x=>`<button class="choice" onclick="speak('${x}')">${x}</button>`).join('')}
+build(ar,'letters');build(en,'english');build(nums,'numbers');
+let q=[['كم عدد أيام الأسبوع؟',['خمسة','سبعة','تسعة'],1],['ما لون الموز غالباً؟',['أزرق','أصفر','بنفسجي'],1],['كم عيناً للإنسان؟',['عينان','ثلاث','أربع'],0]];
+let qi=0;function quiz(){let z=q[qi%q.length];$('quizQ').textContent=z[0];$('quizOpts').innerHTML=z[1].map((v,i)=>`<button class="choice" onclick="quizAnswer(${i})">${v}</button>`).join('')}function quizAnswer(i){if(i===q[qi%q.length][2]){earn(1);toast('أحسنت! ⭐')}else toast('محاولة جميلة، جرّب ثانية');qi++;quiz()}quiz();
+let mem=['🐸','🐸','🐳','🐳'];mem.sort(()=>Math.random()-.5);let open=[],matched=[];function drawMem(){$('memory').innerHTML=mem.map((v,i)=>`<button class="choice" onclick="flip(${i})">${matched.includes(i)||open.includes(i)?v:'❔'}</button>`).join('')}function flip(i){if(open.length===2||matched.includes(i)||open.includes(i))return;open.push(i);drawMem();if(open.length===2){if(mem[open[0]]===mem[open[1]]){matched.push(...open);open=[];if(matched.length===4){earn(2);toast('رائع! فزت بنجمتين ⭐⭐');setTimeout(()=>{matched=[];mem.sort(()=>Math.random()-.5);drawMem()},1200)}}else setTimeout(()=>{open=[];drawMem()},700)}}drawMem();render();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

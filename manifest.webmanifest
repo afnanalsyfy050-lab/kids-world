@@ -1,18 +1,1 @@
-{
-  "name": "عالم الأطفال",
-  "short_name": "عالم الأطفال",
-  "lang": "ar",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#bceeff",
-  "theme_color": "#5dc8ff",
-  "icons": [
-    {
-      "src": "icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"عالم الأطفال","short_name":"عالم الأطفال","start_url":"./index.html","display":"standalone","background_color":"#f8eaff","theme_color":"#7657d7","lang":"ar","dir":"rtl","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
